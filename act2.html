@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: monospace;
+        }
+
+        .quotesSection {
+            margin: 0 auto;
+            border-left: 2px solid;
+            border-right: 2px solid;
+        }
+
+        .quotes {
+            max-width: fit-content;
+            padding: 10px 20px;
+            border: 2px solid;
+            margin: 0 auto;
+            border-radius: 3px;
+            margin-top: 20px;
+            margin: auto;
+            background-color: lightcyan;
+            transition: all 0.3s ease-in;
+        }
+
+        .quotesBtn {
+            background-color: brown;
+            color: white;
+            font-family: monospace;
+            margin: 1rem;
+            padding: 10px 12px;
+            transition: all 0.3s ease-in;
+        }
+
+        .quotesBtn:hover {
+            background-color: orange;
+            transform: scale(1.01);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quotesSection">
+        <h2>Random Quotes</h2>
+        <p id="quotes">Click on the button to Generate Quotes....</p>
+       <button class="quotesBtn" onclick="generateQuotes(event)">Generate Quote</button>
+    </div>
+    <script>
+
+        var Quotes = [
+            "Slow but stady wins the race",
+            "The best way to predict the future is to create it",
+            "The way to get started is to quit talking and begin doing",
+            "The future belongs to those who believe in the beauty of their dreams",
+            "Alls well that ends wells"
+        ]
+        function generateQuotes(event) {
+            event.preventDefault();
+            var random_index = Math.floor(Math.random() * Quotes.length)
+            var i = 0;
+            var text = ""
+            while (i < Quotes.length) {
+                if (i === random_index) {
+                    text += Quotes[i] + "<br>";
+                    break;
+                }
+                i++;
+            }
+            document.getElementById("Quotes").innerHTML = text
+            document.getElementById("Quotes").classList = add("Quotes")
+
+        }
+
+
+    </script>
+</body>
+
+</html>
